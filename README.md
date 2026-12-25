@@ -59,8 +59,8 @@ Vor dem Bau standen sieben Vermutungen im Plan. Gemessen:
 
 - **Fahrzeit:** $t_e(x)=a_e+b_e(x/c_e)^p$ (BPR: $a_e$ Freifahrtzeit 2 bis 6, $b_e=0{,}15\,a_e$, Kapazität 20 bis 45, $p=4$); Lehrnetze mit $p=1$.
 - **Nutzergleichgewicht:** $\min\sum_e\int_0^{x_e}t_e$ unter Flusserhaltung je Zonenpaar. **Systemoptimum:** $\min\sum_e x_e t_e$, dasselbe Programm mit den Grenzkosten $t_e+x_e t_e'$.
-- **Frank-Wolfe:** Alles-oder-nichts $y$ mit den Kosten am aktuellen Verkehr, $x\leftarrow x+a(y-x)$; $a$ per Bisektion auf der Richtungsableitung (exakte Liniensuche), $1/(k+1)$ (MSA) oder 0,5 (fest, Kontrolle). **Konjugiert** (Mitradjieva und Lindberg 2013): Zielpunkt $s^k=\alpha s^{k-1}+(1-\alpha)y^k$ mit diagonaler Hesse-Matrix.
-- **Relative Lücke:** $(\sum x t-\sum y t)/\sum x t$; 0 genau im Gleichgewicht. Aufwand: Kürzeste-Wege-Läufe und durchsuchte Kanten.
+- **Frank-Wolfe:** Alles-oder-nichts $y$ mit den Kosten am aktuellen Verkehr, $x\leftarrow x+a(y-x)$; $a$ per Bisektion auf der Richtungsableitung (exakte Liniensuche), $1/(k+1)$ (MSA) oder 0,5 (fest, Kontrolle). **Konjugiert** (nach Mitradjieva und Lindberg 2013, Rechenregel wie im Lehrbuch von Boyles, Lownes und Unnikrishnan): Zielpunkt $s^k=\alpha s^{k-1}+(1-\alpha)y^k$ mit diagonaler Hesse-Matrix. Abweichung vom Lehrbuch: ein $\alpha$ über $1-\delta$ wird dort auf $1-\delta$ begrenzt, hier beginnt das Verfahren mit der Frank-Wolfe-Richtung neu; neu beginnt es außerdem, wenn der Verkehr schon auf dem alten Zielpunkt liegt oder die Richtung keine Abstiegsrichtung ist.
+- **Relative Lücke:** $(\sum x t-\sum y t)/\sum x t$; 0 genau im Gleichgewicht (die erste Definition bei Boyles u. a. teilt stattdessen durch $\sum y t$). Aufwand: Kürzeste-Wege-Läufe und durchsuchte Kanten.
 
 ## Ehrliche Grenzen
 

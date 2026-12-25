@@ -7,9 +7,9 @@ Das ist die Lösung des Beckmann-Programms min Summe_e Integral_0^{x_e} t_e(s) d
 **Frank-Wolfe:** in jedem Schritt die Kosten am aktuellen Verkehr x berechnen, jedes Zonenpaar **alles auf einen schnellsten Weg** legen (Alles-oder-nichts, ein Kürzeste-Wege-Lauf je Ursprungszone: dasselbe Orakel wie im Pricing
 der Column-Generation-Demo) und den Verkehr ein Stück in diese Richtung schieben: x <- x + a (y - x). Schrittweite a: **exakte Liniensuche** (Bisektion auf der Richtungsableitung), **MSA** (a = 1 / (k + 1)), **fest** (0,5, Negativkontrolle).
 **Konjugiertes Frank-Wolfe** (Mitradjieva und Lindberg 2013) ersetzt y durch einen Punkt, der zur vorigen Richtung bezüglich der (diagonalen) Hesse-Matrix konjugiert ist, und zickzackt weniger.
-Neustart mit der Frank-Wolfe-Richtung y (alpha = 0): wenn der Verkehr schon auf dem alten Zielpunkt liegt, wenn alpha an die Grenze 1 - delta stößt (der neue Zielpunkt wäre fast der alte; mit dem Deckel alpha = 1 - delta blieb das Verfahren in 8 von 40 Stadtgittern für immer stehen) oder wenn die Richtung keine Abstiegsrichtung ist.
+Neustart mit der Frank-Wolfe-Richtung y (alpha = 0, statt alpha wie im Lehrbuch von Boyles u. a. auf 1 - delta zu begrenzen): wenn der Verkehr schon auf dem alten Zielpunkt liegt, wenn alpha an die Grenze 1 - delta stößt (der neue Zielpunkt wäre fast der alte; mit dem Deckel alpha = 1 - delta blieb das Verfahren in 8 von 40 Stadtgittern für immer stehen) oder wenn die Richtung keine Abstiegsrichtung ist.
 
-**Relative Lücke:** (Summe x t - Summe y t) / Summe x t; sie ist 0 genau im Gleichgewicht. Aufwand wird in Kürzeste-Wege-Läufen und in durchsuchten Kanten gezählt, nie in Sekunden.
+**Relative Lücke:** (Summe x t - Summe y t) / Summe x t (die erste Definition bei Boyles u. a. teilt durch Summe y t); sie ist 0 genau im Gleichgewicht. Aufwand wird in Kürzeste-Wege-Läufen und in durchsuchten Kanten gezählt, nie in Sekunden.
 Die Rechnung nutzt nur + - * / auf Python-Zahlen (Potenzen als Produkte): auf allen Plattformen dieselben Iterationszahlen.
 """
 
